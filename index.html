@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sebastopol Lawn Care – Book a Mow</title>
+<meta name="claude:search" content="Website for a local lawn mowing business in Sebastopol, California. Visitors pick a lawn size with fixed prices, choose add-ons and a visit schedule, see a live quote and send a booking request by email or text. Green, friendly landing page with pricing cards and a booking form; similar to a small-business lawn care or yard service site.">
+<style>
+:root{--bg:#f7f8f2;--surface:#fff;--text:#1d2a1f;--muted:#5b6b5e;--brand:#2f7d3b;--brand-d:#245f2d;--brand-ink:#fff;--line:#dbe3d4;--accent:#f2c94c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--brand-d:#245f2d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121a14;--surface:#1b261d;--text:#eaf1e6;--muted:#9fb1a2;--brand:#5cb86b;--brand-d:#7ccf8a;--brand-ink:#0f1a11;--line:#2d3d30;--accent:#e0b73c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121a14;--surface:#1b261d;--text:#eaf1e6;--muted:#9fb1a2;--brand:#5cb86b;--brand-d:#7ccf8a;--brand-ink:#0f1a11;--line:#2d3d30;--accent:#e0b73c}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.logo span{color:var(--brand)}
+.hero{padding:36px 0 28px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:560px;margin:0 0 22px}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--text);border:2px solid var(--line)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.badges span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.9rem;color:var(--muted)}
+h2{font-size:1.6rem;margin:44px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 2px;font-size:1.1rem}
+.card .size{color:var(--muted);font-size:.9rem}
+.card .price{font-size:2rem;font-weight:800;color:var(--brand-d);margin:10px 0 4px}
+.card .price small{font-size:.9rem;font-weight:600;color:var(--muted)}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.note{font-size:.92rem;color:var(--muted);margin-top:14px}
+.how{counter-reset:s}
+.how .card{position:relative;padding-top:44px}
+.how .card::before{counter-increment:s;content:counter(s);position:absolute;top:14px;left:18px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1d2a1f;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,label.l{font-weight:700;display:block;margin-bottom:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opt .box{display:block;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.opt input:checked+.box{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--bg))}
+.opt input:focus-visible+.box{outline:2px solid var(--brand);outline-offset:2px}
+.opt b{display:block}.opt span.s{font-size:.88rem;color:var(--muted)}
+.quote{background:color-mix(in srgb,var(--brand) 12%,var(--surface));border:1px solid var(--line);border-radius:14px;padding:16px}
+.quote .tot{font-size:2rem;font-weight:800;color:var(--brand-d)}
+.quote ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+#done{display:none}
+#done pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:.92rem;overflow-x:auto}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.err{color:#c0392b;font-size:.9rem;display:none}
+footer{margin:48px 0 32px;color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">Sebastopol <span>Lawn Care</span></div><a class="btn alt" href="#book">Book now</a></header>
+
+<section class="hero">
+<h1>A neat lawn, without lifting a finger.</h1>
+<p>Reliable, fairly priced lawn mowing for Sebastopol homes. Pick your lawn size, see your price up front, and book in under a minute.</p>
+<a class="btn" href="#book">Get my quote &amp; book</a>
+<div class="badges"><span>Flat prices by lawn size</span><span>Edging &amp; blowing included</span><span>Local &amp; insured</span><span>Weekly or one-time</span><span>Cash only, paid in person</span></div>
+</section>
+
+<h2>Simple pricing</h2>
+<p class="sub">Price per visit, based on the size of the area to be mowed.</p>
+<div class="grid" id="tiers"></div>
+<p class="note">Not sure which size you are? Pick your best guess and we’ll confirm before the first mow. Overgrown lawns (over 6 inches) may need a one-time cleanup fee, quoted in advance. Payment is cash only, in person.</p>
+
+<h2>How it works</h2>
+<div class="grid how">
+<div class="card"><h3>Pick your size</h3><p class="size">Choose the tier that fits your lawn.</p></div>
+<div class="card"><h3>Choose a day</h3><p class="size">Tell us your preferred date and time window.</p></div>
+<div class="card"><h3>We confirm</h3><p class="size">We reply to lock in your slot, then we mow. You pay cash in person.</p></div>
+</div>
+
+<h2 id="book">Book a mow</h2>
+<p class="sub">Fill this out for a live quote, then send your request to us by email.</p>
+<form id="f" novalidate>
+<fieldset><legend>1. Lawn size</legend><div class="opts" id="sizeOpts"></div></fieldset>
+<fieldset><legend>2. How often?</legend><div class="opts" id="freqOpts"></div></fieldset>
+<div class="row">
+<div><label class="l" for="date">Preferred date</label><input type="date" id="date" required></div>
+<div><label class="l" for="win">Time window</label><select id="win"><option>Morning (8am–12pm)</option><option>Afternoon (12pm–5pm)</option><option>Any time</option></select></div>
+</div>
+<div class="row">
+<div><label class="l" for="name">Your name</label><input type="text" id="name" autocomplete="name" required></div>
+<div><label class="l" for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel" required></div>
+<div><label class="l" for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
+</div>
+<div><label class="l" for="addr">Service address (Sebastopol area)</label><input type="text" id="addr" autocomplete="street-address" required></div>
+<div><label class="l" for="notes">Notes (gate code, dogs, anything we should know)</label><textarea id="notes" rows="3"></textarea></div>
+<div class="quote"><div>Your estimate per visit</div><div class="tot" id="tot">$0</div><ul id="lines"></ul><p class="note" style="margin:10px 0 0">Payment: cash only, in person. We don’t accept cards, checks or online payments.</p></div>
+<div class="err" id="err"></div>
+<button class="btn" type="submit">Request this booking</button>
+</form>
+
+<section id="done" class="card" style="margin-top:18px" aria-live="polite">
+<h3>Almost done: send us your request</h3>
+<p class="size">Your booking isn’t final until you send it. Use one of the buttons below; we’ll reply to confirm your slot.</p>
+<pre id="msg"></pre>
+<div class="actions"><a class="btn" id="mail" href="#">Send by email</a><button class="btn alt" type="button" id="copy">Copy request</button></div>
+</section>
+
+<footer>Serving Sebastopol and nearby Sonoma County neighborhoods · Mon–Sat</footer>
+</div>
+
+<script>
+// EDIT THESE: your real contact info
+var CONTACT={email:"elijahgold14k@icloud.com"};
+var SIZES=[
+{id:"s",n:"Small",r:"Under 2,500 sq ft",p:28,d:["Small front or back yard","About 15–20 minutes"]},
+{id:"m",n:"Medium",r:"2,500–5,000 sq ft",p:38,d:["Typical in-town lot","About 30–40 minutes"]},
+{id:"l",n:"Large",r:"5,000–10,000 sq ft",p:43,d:["Big yard or corner lot","About 1 hour"]},
+{id:"x",n:"Extra large",r:"10,000+ sq ft",p:48,d:["Up to about half an acre","Larger acreage quoted separately"]}];
+var FREQ=[{id:"w",n:"Weekly",s:"Save 10%",m:.9},{id:"b",n:"Every 2 weeks",s:"Save 5%",m:.95},{id:"o",n:"One-time",s:"Full price",m:1}];
+var ADDS=[];
+var $=function(i){return document.getElementById(i)};
+var money=function(n){return "$"+(Math.round(n*100)/100).toFixed(n%1?2:0)};
+
+SIZES.forEach(function(s){
+var c=document.createElement("div");c.className="card";
+c.innerHTML='<h3>'+s.n+'</h3><div class="size">'+s.r+'</div><div class="price">'+money(s.p)+' <small>/ mow</small></div><ul><li>'+s.d.join('</li><li>')+'</li></ul>';
+$("tiers").appendChild(c);
+var o=document.createElement("label");o.className="opt";
+o.innerHTML='<input type="radio" name="size" value="'+s.id+'"'+(s.id==="m"?' checked':'')+'><span class="box"><b>'+s.n+' · '+money(s.p)+'</b><span class="s">'+s.r+'</span></span>';
+$("sizeOpts").appendChild(o)});
+FREQ.forEach(function(f,i){var o=document.createElement("label");o.className="opt";
+o.innerHTML='<input type="radio" name="freq" value="'+f.id+'"'+(i===2?' checked':'')+'><span class="box"><b>'+f.n+'</b><span class="s">'+f.s+'</span></span>';$("freqOpts").appendChild(o)});
+ADDS.forEach(function(a){var o=document.createElement("label");o.className="opt";
+o.innerHTML='<input type="checkbox" name="add" value="'+a.id+'"><span class="box"><b>'+a.n+'</b><span class="s">+'+money(a.p)+'</span></span>';$("addOpts").appendChild(o)});
+
+var t=new Date();t.setDate(t.getDate()+1);
+var pad=function(n){return String(n).padStart(2,"0")};
+$("date").min=$("date").value=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
+
+function sel(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}
+function calc(){
+var s=SIZES.filter(function(x){return x.id===sel("size")})[0];
+var f=FREQ.filter(function(x){return x.id===sel("freq")})[0];
+var adds=ADDS.filter(function(a){return document.querySelector('input[name="add"][value="'+a.id+'"]').checked});
+var base=s.p*f.m,addT=adds.reduce(function(t,a){return t+a.p},0);
+return{s:s,f:f,adds:adds,base:base,total:base+addT};
+}
+function render(){
+var q=calc();$("tot").textContent=money(q.total);
+var ul=$("lines");ul.textContent="";
+function li(t){var e=document.createElement("li");e.textContent=t;ul.appendChild(e)}
+li(q.s.n+" lawn ("+q.s.r+"): "+money(q.s.p));
+if(q.f.m<1)li(q.f.n+" discount: −"+money(q.s.p-q.base));
+
+}
+document.getElementById("f").addEventListener("change",render);render();
+
+$("f").addEventListener("submit",function(e){
+e.preventDefault();
+var err=$("err"),miss=[];
+["name","phone","addr","date"].forEach(function(i){if(!$(i).value.trim())miss.push(i)});
+if(miss.length){err.style.display="block";err.textContent="Please fill in your name, phone, address and preferred date.";$(miss[0]).focus();return}
+err.style.display="none";
+var q=calc();
+var msg=["Booking request – Sebastopol Lawn Care","",
+"Name: "+$("name").value.trim(),"Phone: "+$("phone").value.trim(),
+"Email: "+($("email").value.trim()||"n/a"),"Address: "+$("addr").value.trim(),"",
+"Lawn size: "+q.s.n+" ("+q.s.r+")","Frequency: "+q.f.n,
+"Preferred date: "+$("date").value+", "+$("win").value,
+"Estimate per visit: "+money(q.total)+" (cash, paid in person)",
+"Notes: "+($("notes").value.trim()||"none")].join("\n");
+$("msg").textContent=msg;
+$("mail").href="mailto:"+CONTACT.email+"?subject="+encodeURIComponent("Lawn mowing booking request")+"&body="+encodeURIComponent(msg);
+$("done").style.display="block";$("done").scrollIntoView({behavior:"smooth",block:"start"});
+$("copy").onclick=function(){
+try{navigator.clipboard.writeText(msg).then(function(){$("copy").textContent="Copied!"},function(){$("copy").textContent="Select the text above to copy"})}
+catch(x){$("copy").textContent="Select the text above to copy"}};
+});
+</script>
+</body>
+</html>
